@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html>
+<html lang="ru">
 <head>
+  <meta charset="UTF-8">
   <title>Santa's Hello World</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Sofia">
   <style>
@@ -52,6 +53,7 @@
       position: absolute;
       inset: 0;
       pointer-events: none;
+      z-index: 2;
     }
     .flake {
       position: absolute;
@@ -66,50 +68,33 @@
       100% { transform: translateY(110vh) translateX(40px) rotate(360deg); }
     }
 
-    /* ---------- Санта с оленями ---------- */
+    /* ---------- Санта с оленями (летит по небу) ---------- */
     .santa {
       position: absolute;
-      top: 30%;
-      left: -250px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      animation: fly 14s linear infinite;
+      top: 25%;
+      left: -350px;
+      animation: fly 18s linear infinite;
       cursor: pointer;
       z-index: 5;
+      filter: drop-shadow(5px 5px 10px rgba(255, 255, 255, 0.3));
+    }
+    .santa img {
+      width: 320px; /* размер гифки на экране, можно менять */
+      height: auto;
+      display: block;
     }
     @keyframes fly {
       0%   { transform: translateX(0) translateY(0) rotate(0deg); }
-      25%  { transform: translateX(30vw) translateY(-20px) rotate(-4deg); }
-      50%  { transform: translateX(60vw) translateY(10px) rotate(4deg); }
-      75%  { transform: translateX(90vw) translateY(-15px) rotate(-3deg); }
+      25%  { transform: translateX(30vw) translateY(-20px) rotate(-3deg); }
+      50%  { transform: translateX(60vw) translateY(10px) rotate(3deg); }
+      75%  { transform: translateX(90vw) translateY(-15px) rotate(-2deg); }
       100% { transform: translateX(120vw) translateY(0) rotate(0deg); }
     }
 
-    /* Олени */
-    .deer {
-      font-size: 55px;
-      animation: gallop 0.6s ease-in-out infinite alternate;
-    }
-    @keyframes gallop {
-      from { transform: translateY(0) rotate(-5deg); }
-      to   { transform: translateY(-12px) rotate(5deg); }
-    }
-
-    /* Сани с Сантой */
-    .sleigh {
-      font-size: 60px;
-      animation: bounce 1s ease-in-out infinite alternate;
-    }
-    @keyframes bounce {
-      from { transform: translateY(0); }
-      to   { transform: translateY(-6px); }
-    }
-
-    /* ---------- Окошко с речью ---------- */
+    /* ---------- Окошко с фразой ---------- */
     .speech {
       position: absolute;
-      top: 20%;
+      top: 15%;
       left: 50%;
       transform: translate(-50%, -50%) scale(0);
       background: #fff;
@@ -141,18 +126,15 @@
   <div class="stars"></div>
   <div class="moon"></div>
 
-  <!-- Санта с оленями -->
+  <!-- Санта на оленях (локальная гифка) -->
   <div class="santa" id="santa">
-    <div class="deer">🦌</div>
-    <div class="deer">🦌</div>
-    <div class="deer">🦌</div>
-    <div class="sleigh">🎅🛷</div>
+    <img src="images/santa.gif" alt="Santa on reindeer">
   </div>
 
   <!-- Окошко с фразой -->
   <div class="speech" id="speech">Hello, World!</div>
 
-  <!-- Снег генерируется скриптом -->
+  <!-- Снег -->
   <div class="snow" id="snow"></div>
 
   <script>
@@ -170,16 +152,27 @@
       snowContainer.appendChild(flake);
     }
 
-    /* ---------- Клик по Санте: показывает окошко ---------- */
+    /* ---------- Музыка Jingle Bells ---------- */
+    const jingle = new Audio("images/jingle.mp3");
+    jingle.loop = false;
+
+    /* ---------- Клик по Санте ---------- */
     const speech = document.getElementById("speech");
     let timer = null;
 
     document.getElementById("santa").addEventListener("click", function () {
+      // Показываем плашку
       speech.classList.add("show");
       clearTimeout(timer);
       timer = setTimeout(function () {
         speech.classList.remove("show");
       }, 2500);
+
+      // Запускаем музыку с начала
+      jingle.currentTime = 0;
+      jingle.play().catch(function(error) {
+        console.log("Музыка не запустилась. Проверь файл images/jingle.mp3", error);
+      });
     });
   </script>
 </body>
