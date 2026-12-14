@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Santa's Hello World</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Sofia">
+  <style>
+    /* ---------- Фон: звёздное небо ---------- */
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+      font-family: "Sofia", sans-serif;
+    }
+
+    /* ---------- Звёзды ---------- */
+    .stars {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(2px 2px at 20px 30px, #fff, transparent),
+        radial-gradient(2px 2px at 40px 70px, #fff, transparent),
+        radial-gradient(1px 1px at 90px 40px, #fff, transparent),
+        radial-gradient(1px 1px at 130px 80px, #fff, transparent),
+        radial-gradient(2px 2px at 160px 120px, #fff, transparent),
+        radial-gradient(1px 1px at 200px 50px, #fff, transparent),
+        radial-gradient(1px 1px at 250px 160px, #fff, transparent),
+        radial-gradient(2px 2px at 300px 90px, #fff, transparent);
+      background-repeat: repeat;
+      background-size: 350px 200px;
+      animation: twinkle 4s infinite alternate;
+    }
+    @keyframes twinkle {
+      from { opacity: 0.6; }
+      to   { opacity: 1; }
+    }
+
+    /* ---------- Луна ---------- */
+    .moon {
+      position: absolute;
+      top: 8%;
+      right: 12%;
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fffbe6, #f5e6a8 60%, #d9c46a);
+      box-shadow: 0 0 40px 10px rgba(255, 245, 200, 0.4);
+    }
+
+    /* ---------- Снег ---------- */
+    .snow {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .flake {
+      position: absolute;
+      top: -20px;
+      color: #fff;
+      font-size: 16px;
+      opacity: 0.9;
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      0%   { transform: translateY(0) translateX(0) rotate(0deg); }
+      100% { transform: translateY(110vh) translateX(40px) rotate(360deg); }
+    }
+
+    /* ---------- Санта с оленями ---------- */
+    .santa {
+      position: absolute;
+      top: 30%;
+      left: -250px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      animation: fly 14s linear infinite;
+      cursor: pointer;
+      z-index: 5;
+    }
+    @keyframes fly {
+      0%   { transform: translateX(0) translateY(0) rotate(0deg); }
+      25%  { transform: translateX(30vw) translateY(-20px) rotate(-4deg); }
+      50%  { transform: translateX(60vw) translateY(10px) rotate(4deg); }
+      75%  { transform: translateX(90vw) translateY(-15px) rotate(-3deg); }
+      100% { transform: translateX(120vw) translateY(0) rotate(0deg); }
+    }
+
+    /* Олени */
+    .deer {
+      font-size: 55px;
+      animation: gallop 0.6s ease-in-out infinite alternate;
+    }
+    @keyframes gallop {
+      from { transform: translateY(0) rotate(-5deg); }
+      to   { transform: translateY(-12px) rotate(5deg); }
+    }
+
+    /* Сани с Сантой */
+    .sleigh {
+      font-size: 60px;
+      animation: bounce 1s ease-in-out infinite alternate;
+    }
+    @keyframes bounce {
+      from { transform: translateY(0); }
+      to   { transform: translateY(-6px); }
+    }
+
+    /* ---------- Окошко с речью ---------- */
+    .speech {
+      position: absolute;
+      top: 20%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      background: #fff;
+      color: #c0392b;
+      padding: 15px 25px;
+      border-radius: 20px;
+      font-size: 28px;
+      border: 3px solid #c0392b;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.6);
+      transition: transform 0.3s ease;
+      z-index: 10;
+    }
+    .speech::after {
+      content: "";
+      position: absolute;
+      bottom: -18px;
+      left: 40px;
+      border-width: 18px 15px 0 15px;
+      border-style: solid;
+      border-color: #c0392b transparent transparent transparent;
+    }
+    .speech.show {
+      transform: translate(-50%, -50%) scale(1);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="stars"></div>
+  <div class="moon"></div>
+
+  <!-- Санта с оленями -->
+  <div class="santa" id="santa">
+    <div class="deer">🦌</div>
+    <div class="deer">🦌</div>
+    <div class="deer">🦌</div>
+    <div class="sleigh">🎅🛷</div>
+  </div>
+
+  <!-- Окошко с фразой -->
+  <div class="speech" id="speech">Hello, World!</div>
+
+  <!-- Снег генерируется скриптом -->
+  <div class="snow" id="snow"></div>
+
+  <script>
+    /* ---------- Снег ---------- */
+    const snowContainer = document.getElementById("snow");
+    const flakes = ["❄", "❅", "❆", "*"];
+    for (let i = 0; i < 60; i++) {
+      const flake = document.createElement("div");
+      flake.className = "flake";
+      flake.textContent = flakes[Math.floor(Math.random() * flakes.length)];
+      flake.style.left = Math.random() * 100 + "%";
+      flake.style.fontSize = (10 + Math.random() * 16) + "px";
+      flake.style.animationDuration = (5 + Math.random() * 8) + "s";
+      flake.style.animationDelay = (Math.random() * 5) + "s";
+      snowContainer.appendChild(flake);
+    }
+
+    /* ---------- Клик по Санте: показывает окошко ---------- */
+    const speech = document.getElementById("speech");
+    let timer = null;
+
+    document.getElementById("santa").addEventListener("click", function () {
+      speech.classList.add("show");
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        speech.classList.remove("show");
+      }, 2500);
+    });
+  </script>
+</body>
+</html>
